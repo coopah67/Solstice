@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Solstice - Weekly Planner</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #080a10;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            color: #8295ff;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .day {
+            background: #121622;
+            border: 1px solid #252b3a;
+            border-radius: 12px;
+            padding: 18px;
+            min-height: 300px;
+        }
+
+        .day h2 {
+            font-size: 17px;
+            color: #8295ff;
+            border-bottom: 1px solid #303648;
+            padding-bottom: 15px;
+        }
+
+        .event {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #202b48;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .event-content {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .event small {
+            display: block;
+            color: #aab5d5;
+            margin-top: 6px;
+        }
+
+        .add-button {
+            background: #7289ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            cursor: pointer;
+        }
+
+        .delete-button {
+            background: #38202a;
+            color: #ff7185;
+            border: none;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .delete-button:hover {
+            background: #572635;
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 8px 5px 8px 0;
+            background: #202b48;
+            color: white;
+            border: 1px solid #303648;
+            border-radius: 7px;
+        }
+
+        @media (max-width: 800px) {
+            .calendar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Solstice</div>
+        <button class="add-button" onclick="openForm()">+ Add Event</button>
+    </header>
+
+    <div id="eventForm" style="display:none; background:#121622; padding:25px; border-radius:12px; margin-bottom:25px;">
+
+        <h2>Create an Event</h2>
+
+        <input id="eventName" type="text" placeholder="Event name">
+
+        <select id="eventDay">
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+        </select>
+
+        <input id="eventTime" type="time">
+
+        <button class="add-button" onclick="addEvent()">Save Event</button>
+
+    </div>
+
+    <h1>My Weekly Planner</h1>
+    <p style="color: #888;">Organise your week. Stay on track.</p>
+
+    <br>
+
+    <div class="calendar">
+
+        <div class="day">
+            <h2>Monday</h2>
+
+            <div class="event">
+                <div class="event-content">
+                    <span>School</span>
+                    <small>9:00 AM</small>
+                </div>
+                <button class="delete-button" onclick="this.closest('.event').remove()">×</button>
+            </div>
+        </div>
+
+        <div class="day">
+            <h2>Tuesday</h2>
+
+            <div class="event">
+                <div class="event-content">
+                    <span>Gym</span>
+                    <small>4:00 PM</small>
+                </div>
+                <button class="delete-button" onclick="this.closest('.event').remove()">×</button>
+            </div>
+        </div>
+
+        <div class="day">
+            <h2>Wednesday</h2>
+        </div>
+
+        <div class="day">
+            <h2>Thursday</h2>
+
+            <div class="event">
+                <div class="event-content">
+                    <span>Study</span>
+                    <small>5:00 PM</small>
+                </div>
+                <button class="delete-button" onclick="this.closest('.event').remove()">×</button>
+            </div>
+        </div>
+
+        <div class="day">
+            <h2>Friday</h2>
+        </div>
+
+    </div>
+
+    <script>
+
+        function openForm() {
+            document.getElementById("eventForm").style.display = "block";
+        }
+
+        function addEvent() {
+
+            const name = document.getElementById("eventName").value.trim();
+            const day = document.getElementById("eventDay").value;
+            const time = document.getElementById("eventTime").value;
+
+            if (!name || !time) {
+                alert("Please enter an event name and time!");
+                return;
+            }
+
+            const event = document.createElement("div");
+            event.className = "event";
+
+            const content = document.createElement("div");
+            content.className = "event-content";
+
+            const eventName = document.createElement("span");
+            eventName.textContent = name;
+
+            const eventTime = document.createElement("small");
+            eventTime.textContent = new Date("2000-01-01T" + time)
+                .toLocaleTimeString([], {
+                    hour: "numeric",
+                    minute: "2-digit"
+                });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = "×";
+            deleteButton.type = "button";
+
+            deleteButton.addEventListener("click", function() {
+                event.remove();
+            });
+
+            content.appendChild(eventName);
+            content.appendChild(eventTime);
+
+            event.appendChild(content);
+            event.appendChild(deleteButton);
+
+            const dayNames = [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+            ];
+
+            const days = document.querySelectorAll(".day");
+            const index = dayNames.indexOf(day);
+
+            days[index].appendChild(event);
+
+            document.getElementById("eventName").value = "";
+            document.getElementById("eventTime").value = "";
+            document.getElementById("eventForm").style.display = "none";
+        }
+
+    </script>
+
+</body>
+</html>
